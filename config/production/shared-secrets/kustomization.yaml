@@ -5,3 +5,17 @@ resources:
   - namespace.yaml
   - aws-backup-credentials.enc.yaml
   - docker-registry-auth.enc.yaml
+replacements:
+  - sourceValue: media-manager
+    targets:
+      - select:
+          version: v1
+          kind: Secret
+          name: aws-backup-credentials
+        fieldPaths:
+          - metadata.annotations.[reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces]
+          - metadata.annotations.[reflector.v1.k8s.emberstack.com/reflection-auto-namespaces]
+        options:
+          delimiter: ','
+          # Kustomize appends when the index exceeds the list length.
+          index: 999999

@@ -6,3 +6,4 @@ resources:
   # - linkding
   # - rocketchat
   - forgejo
+  - media-manager

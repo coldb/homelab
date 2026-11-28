@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base/media-manager
+  - db-credentials.enc.yaml
+patches:
+  - target:
+      group: postgresql.cnpg.io
+      version: v1
+      kind: Cluster
+      name: media-manager-db
+      namespace: media-manager
+    patch: |-
+      - op: replace
+        path: /spec/instances
+        value: 1
+      - op: replace
+        path: /spec/storage/size
+        value: 8Gi
+      - op: remove
+        path: /spec/affinity
+      - op: remove
+        path: /spec/postgresql/parameters
+      - op: remove
+        path: /spec/backup
+  - patch: |-
+      apiVersion: postgresql.cnpg.io/v1
+      kind: ScheduledBackup
+      metadata:
+        name: media-manager-db-daily
+        namespace: media-manager
+      $patch: delete
