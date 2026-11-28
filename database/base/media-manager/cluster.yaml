@@ -1,0 +1,58 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: media-manager-db
+  namespace: media-manager
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie@sha256:c437b7c6c00aa7e66f5d6de1dd83602391fdebd4ff776ffb1ab7aaba5e7351ad
+  instances: 3
+  enableSuperuserAccess: false
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "2"
+      memory: 1Gi
+  storage:
+    size: 16Gi
+    storageClass: longhorn-retain
+  affinity:
+    enablePodAntiAffinity: true
+    podAntiAffinityType: required
+    topologyKey: kubernetes.io/hostname
+  bootstrap:
+    initdb:
+      database: media_manager
+      owner: media_manager
+      dataChecksums: true
+      secret:
+        name: media-manager-db-app
+  postgresql:
+    parameters:
+      # Bound the WAL that offline replication slots can retain.
+      max_slot_wal_keep_size: 2GB
+      max_wal_size: 1GB
+      archive_timeout: 1h
+    pg_hba:
+      - hostnossl all all all reject
+  backup:
+    # CNPG 1.30 supports native Barman. Migrate to the plugin before CNPG 1.32.
+    barmanObjectStore:
+      destinationPath: s3://production-backup-media-manager-db/v1
+      s3Credentials:
+        accessKeyId:
+          name: aws-backup-credentials
+          key: AWS_ACCESS_KEY_ID
+        secretAccessKey:
+          name: aws-backup-credentials
+          key: AWS_SECRET_ACCESS_KEY
+      data:
+        compression: gzip
+        encryption: AES256
+      wal:
+        compression: gzip
+        encryption: AES256
+    retentionPolicy: 7d
