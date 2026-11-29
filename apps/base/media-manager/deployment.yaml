@@ -1,0 +1,119 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: media-manager
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: media-manager
+  template:
+    metadata:
+      labels:
+        app: media-manager
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      imagePullSecrets:
+        - name: media-manager-registry
+      initContainers:
+        - name: migrate
+          image: forgejo.colddev.net/coldb/media-manager
+          args:
+            - migrate
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          env: &database-env
+            - &database-url
+              name: DATABASE_URL
+              value: postgres://media-manager-db-rw.media-manager.svc:5432/media_manager?sslmode=verify-full
+            - &database-user
+              name: PGUSER
+              valueFrom:
+                secretKeyRef:
+                  name: media-manager-db-app
+                  key: username
+            - &database-password
+              name: PGPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: media-manager-db-app
+                  key: password
+            - &database-ca-env
+              name: NODE_EXTRA_CA_CERTS
+              value: /etc/media-manager/db-ca/ca.crt
+          volumeMounts:
+            - &database-ca-mount
+              name: database-ca
+              mountPath: /etc/media-manager/db-ca
+              readOnly: true
+      containers:
+        - name: web
+          image: forgejo.colddev.net/coldb/media-manager
+          args:
+            - web
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          env: *database-env
+          ports:
+            - name: web
+              containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /login
+              port: web
+          volumeMounts:
+            - *database-ca-mount
+            - &images-mount
+              name: images
+              mountPath: /var/lib/media-manager/images
+        - name: gateway
+          image: forgejo.colddev.net/coldb/media-manager
+          args:
+            - gateway
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          env:
+            - *database-url
+            - *database-user
+            - *database-password
+            - *database-ca-env
+            - name: AGENT_GATEWAY_HOST
+              value: 0.0.0.0
+          ports:
+            - name: gateway
+              containerPort: 4001
+          readinessProbe:
+            tcpSocket:
+              port: gateway
+          volumeMounts:
+            - *database-ca-mount
+            - *images-mount
+      volumes:
+        - name: database-ca
+          secret:
+            secretName: media-manager-db-ca
+            items:
+              - key: ca.crt
+                path: ca.crt
+        - name: images
+          persistentVolumeClaim:
+            claimName: media-manager-images

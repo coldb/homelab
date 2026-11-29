@@ -4,15 +4,14 @@ metadata:
     name: docker-registry-auth
     annotations:
         reflector.v1.k8s.emberstack.com/reflection-allowed: "true"
-        reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: testing-public
+        reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces: testing-public,media-manager
         reflector.v1.k8s.emberstack.com/reflection-auto-enabled: "true"
-        reflector.v1.k8s.emberstack.com/reflection-auto-namespaces: testing-public
+        reflector.v1.k8s.emberstack.com/reflection-auto-namespaces: testing-public,media-manager
 stringData:
-    .dockerconfigjson: ENC[AES256_GCM,data:DT4LzhbaK4lSg1WQQ0PzwsS428DGf11Le6hUqKmQlcWlMnUjHu6SykOU2nSSE4uNxMtLDhy+XmaduI+e4o7YWU/k5Na2JvG1roAIZu4HsJk+UFBl6PVcERgw/JKCfCiv6vo8b92I7r7mNOOz2XaI1OFuSNKRfVxb4CCxK9ugEOv7EHqbN2WA3nQ0Um2uuN+1LRmb8y03edb/jjNXV8mnePn1mZmeNTqp,iv:OpxpmXLS0WYr1t3lzbZ2AhHyL5uF/vid4QxKixmtXFM=,tag:rp/T1tOwXycJLAy8ivBebg==,type:str]
+    .dockerconfigjson: ENC[AES256_GCM,data:e+5faxiH3WYy9LU9llJvVRXI/LsNaRKldDLvbe6i1gf1mYAJodEW7dJX3ExXEpB+KPYazbngBRYVV6YUHlRm5TedEH1RwHGVod7r27AiZW42y43o9X85/g22zDIUmWaad/5ewoeytAyv3AVQ4gINIb6mjwX1Pfu7rDyF/Pik7b7UjI7el6Ej5nptAaM3qcWG7F9JeLFefe4V6VnfFz9+MjDMD+J7ji8njF7zGymh6t2R0+VE4CChPqOBhVgf6LWJQUUZ0zK9BFj4nqd5p8XKYPOJQ6KJ2lnDBdMD9U+rju2bWx95D8vRtXf43JJfHbs9wQwbHPzTphHSQDZlaJjCpSISWA3iMqCWIa90o3Z+y/QzMAGwmvea7aQ9/XGoH2zkXEKvdZq5AsF+Ye7Jc4pJ+HYpb6RmZdx0fwuxUg==,iv:Gfd6Fau9gvVID/48trGoSXeXQlAOuDP65TD4ahE0Wwk=,tag:bFz00+eVeKKjWSnJ9v8bOg==,type:str]
 sops:
     age:
-        - recipient: age1dsevcxza33vhmq3hn7693jcla2l2peur7shm40pk2dsfuvh2cvus3ut5k5
-          enc: |
+        - enc: |
             -----BEGIN AGE ENCRYPTED FILE-----
             YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBQTy9zZW1EWk85ZkNrRXR0
             UWVIbklqVlc5b0ZZczBDN2RKYis4QS9CNkUwCnlyT2xMT09GdXRrYWJJaDVKSFlQ
@@ -20,7 +19,8 @@ sops:
             ZVdHeWx2T2xKK0liR09yN2k2elVPMFEKHDnzGlnL7+EWBs5Twpd7L6UftCKqG/iM
             naOQHKhgAqzwIoK3GX+FAvihIX/OdHy+0tCUELNsWHcINiZNYRJf5Q==
             -----END AGE ENCRYPTED FILE-----
-    lastmodified: "2026-04-26T17:28:08Z"
-    mac: ENC[AES256_GCM,data:RfzAW9dvh28vmfe0VPTvYHosiUuMX5aY2lZYIEM3+6+VQ+rRm2dfiR/lehdiJzfSJqKVns0V203u5W8kK0EeA6MsWJCHVz9zKiErxFewFGMn3XeB7Og5K5ENrFcmssxJfsdTogDR//icKWMVHg8XG+Is9sAxQiX8sOFT7h74bW0=,iv:gc/j6oiASHaXNLWHBy1UkDqa1j/YpiWVf6A8qnyTn+c=,tag:u+12I2Lh+TcqkuO57Gyaew==,type:str]
+          recipient: age1dsevcxza33vhmq3hn7693jcla2l2peur7shm40pk2dsfuvh2cvus3ut5k5
     encrypted_regex: ^(data|stringData)$
-    version: 3.12.2
+    lastmodified: "2026-11-29T20:44:30Z"
+    mac: ENC[AES256_GCM,data:WJGe6MU2yzeh35soJJjXN4hlstUNP4tg/zGw1aOSYBixqfQanVAZzzWL7V//48UeStepbeybqUsQxVTO2TS7aYiZ7jyT1BmqdEduTCvzIlYd9vKfBqbPlPxhDQm/g8JuEs79qLe0bh+frzxHqH80n6ON9jPH2OnojpTNfvUgXio=,iv:82Ff1jcBC73Qb/HJmiCfLe/S6N+RaIk03qtQ/CUtHN0=,tag:g40RfAGqysTnlPY2la06WQ==,type:str]
+    version: 3.13.3
