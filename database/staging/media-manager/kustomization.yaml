@@ -16,7 +16,7 @@ patches:
         value: 1
       - op: replace
         path: /spec/storage/size
-        value: 8Gi
+        value: 1Gi
       - op: remove
         path: /spec/affinity
       - op: remove
