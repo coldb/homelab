@@ -6,4 +6,5 @@ resources:
   - service.yaml
   - storage.yaml
   - ingress.yaml
+  - web-https.yaml
   - ssl-certificate.yaml
