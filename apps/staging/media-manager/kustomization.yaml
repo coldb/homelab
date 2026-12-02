@@ -14,11 +14,9 @@ configMapGenerator:
       - seed-fixtures.sh
 images:
   - name: forgejo.colddev.net/coldb/media-manager
-    newTag: v0.1.0
-    digest: sha256:43de8fd02f1386f035e3e29724ffbd830f4f0f2c23289ff46fdc8cd07479dd51
+    newTag: v0.1.0@sha256:43de8fd02f1386f035e3e29724ffbd830f4f0f2c23289ff46fdc8cd07479dd51
   - name: forgejo.colddev.net/coldb/media-manager-agent
-    newTag: v0.1.0
-    digest: sha256:6618acc1ab31f84e2790dead987f2122a34c421c54daa46cca027c74b70ae658
+    newTag: v0.1.0@sha256:6618acc1ab31f84e2790dead987f2122a34c421c54daa46cca027c74b70ae658
 patches:
   - patch: |-
       apiVersion: apps/v1
