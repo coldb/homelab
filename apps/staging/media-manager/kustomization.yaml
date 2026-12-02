@@ -5,6 +5,8 @@ resources:
   - ../../base/media-manager
   - agent-token.enc.yaml
   - agent.yaml
+components:
+  - ../../base/media-manager/uploads
 configMapGenerator:
   - name: media-manager-staging-preview
     literals:
@@ -12,11 +14,14 @@ configMapGenerator:
   - name: media-manager-agent-fixtures
     files:
       - seed-fixtures.sh
+  - name: media-manager-upload-limits
+    literals:
+      - UPLOAD_MAX_BYTES=536870912
 images:
   - name: forgejo.colddev.net/coldb/media-manager
-    newTag: v0.1.0@sha256:43de8fd02f1386f035e3e29724ffbd830f4f0f2c23289ff46fdc8cd07479dd51
+    newTag: v0.2.0@sha256:46a0857f2ab7288c962baa959a5b5e87480d683704d5b6168ab63b6543876178
   - name: forgejo.colddev.net/coldb/media-manager-agent
-    newTag: v0.1.0@sha256:6618acc1ab31f84e2790dead987f2122a34c421c54daa46cca027c74b70ae658
+    newTag: v0.2.0@sha256:06751d3edae9289f764f2b4f999e67cbf2022d80fba9eec43137575a7e6ed29b
 patches:
   - patch: |-
       apiVersion: apps/v1
@@ -66,3 +71,10 @@ patches:
       - op: replace
         path: /spec/resources/requests/storage
         value: 3Gi
+  - target:
+      kind: PersistentVolumeClaim
+      name: media-manager-uploads
+    patch: |-
+      - op: replace
+        path: /spec/resources/requests/storage
+        value: 2Gi

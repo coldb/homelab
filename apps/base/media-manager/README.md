@@ -1,9 +1,9 @@
 # Media Manager Main App
 
-| Environment | Kubernetes context | LAN web UI | LAN Agent Gateway | Retained storage |
-| --- | --- | --- | --- | --- |
-| Staging | `homelab-staging` | `https://media-manager-staging.colddev.net` | `wss://media-manager-agent-staging.colddev.net` | 3 GiB |
-| Production | `homelab-prod` | `https://media-manager.colddev.net` | `wss://media-manager-agent.colddev.net` | 10 GiB |
+| Environment | Kubernetes context | LAN web UI | LAN Agent Gateway | Images PVC | Uploads PVC | Max upload |
+| --- | --- | --- | --- | --- | --- | --- |
+| Staging | `homelab-staging` | `https://media-manager-staging.colddev.net` | `wss://media-manager-agent-staging.colddev.net` | 3 GiB | 2 GiB | 512 MiB |
+| Production | `homelab-prod` | `https://media-manager.colddev.net` | `wss://media-manager-agent.colddev.net` | 10 GiB | 4 GiB | 2 GiB |
 
 ## Runtime limits
 
