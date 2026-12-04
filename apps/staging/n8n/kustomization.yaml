@@ -9,7 +9,7 @@ resources:
 
 images:
   - name: docker.n8n.io/n8nio/n8n
-    newTag: "2.48.8"
+    newTag: "2.50.7@sha256:33bb79c41ffa1a0ed1bdb54a8b477ded52ff5c379ece151906c6b03defee93fd"
 
 patches:
   - target:
