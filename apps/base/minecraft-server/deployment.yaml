@@ -20,7 +20,7 @@ spec:
 
       containers:
         - name: minecraft
-          image: itzg/minecraft-server:latest@sha256:d7e0ffb31dd24a44649c89f3c7312bd9a21d3fcb764b34ae53858329457cf14a
+          image: itzg/minecraft-server:latest@sha256:768dbd2323e41ccfc106d07bfdf4d9e96524816cf7c34e598b0376cc3fbe721a
           ports:
             - containerPort: 25565
 
@@ -60,7 +60,7 @@ spec:
 
       containers:
         - name: minecraft-creative
-          image: itzg/minecraft-server:latest@sha256:d7e0ffb31dd24a44649c89f3c7312bd9a21d3fcb764b34ae53858329457cf14a
+          image: itzg/minecraft-server:latest@sha256:768dbd2323e41ccfc106d07bfdf4d9e96524816cf7c34e598b0376cc3fbe721a
           ports:
             - containerPort: 25565
 
