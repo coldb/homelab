@@ -12,7 +12,7 @@ configMapGenerator:
       - UPLOAD_MAX_BYTES=2147483648
 images:
   - name: forgejo.colddev.net/coldb/media-manager
-    newTag: v0.4.0@sha256:9b3d512b506920c7dee62537d7773cd3278adcb004ee7f2f8a4103403f0c6586
+    newTag: v0.5.0@sha256:5fd05143e1dec83ae9144c8eed3659ea2ea1a2ade1c4a755879452b8ab262565
 patches:
   - patch: |-
       apiVersion: apps/v1
