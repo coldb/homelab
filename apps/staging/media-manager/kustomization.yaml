@@ -21,7 +21,7 @@ images:
   - name: forgejo.colddev.net/coldb/media-manager
     newTag: v0.5.0@sha256:5fd05143e1dec83ae9144c8eed3659ea2ea1a2ade1c4a755879452b8ab262565
   - name: forgejo.colddev.net/coldb/media-manager-agent
-    newTag: v0.4.0@sha256:d3910628e6835029c75d53acb79f5ea119fc47f12556f609a39f246b5c4d974c
+    newTag: v0.5.0@sha256:ff294f8978651c9a25b1b83fef3dbb820c920d9d507742db74ad422480ce907b
 patches:
   - patch: |-
       apiVersion: apps/v1
