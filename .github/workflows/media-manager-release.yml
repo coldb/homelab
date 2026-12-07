@@ -1,0 +1,47 @@
+name: Deploy Media Manager release
+run-name: Deploy Media Manager ${{ inputs.version }} to staging
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Stable Media Manager version tag
+        required: true
+        type: string
+      revision:
+        description: Source commit shared by both images
+        required: true
+        type: string
+      mainDigest:
+        description: Verified Main App image digest
+        required: true
+        type: string
+      agentDigest:
+        description: Verified Library Agent image digest
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  deploy:
+    if: github.repository == 'coldb/homelab' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: media-manager-release
+      queue: max
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Update staging and prepare production promotion
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE: ${{ toJSON(inputs) }}
+        run: python3 .github/scripts/deploy-media-manager.py
