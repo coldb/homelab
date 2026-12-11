@@ -24,6 +24,12 @@ patches:
       - op: replace
         path: /spec/values/grafana/ingress/tls/0/hosts/0
         value: grafana-staging.colddev.net
+      - op: replace
+        path: /spec/values/prometheus/prometheusSpec/retentionSize
+        value: "1GiB"
+      - op: replace
+        path: /spec/values/prometheus/prometheusSpec/storageSpec/volumeClaimTemplate/spec/resources/requests/storage
+        value: "3Gi"
 
   - target:
       kind: Certificate
