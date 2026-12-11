@@ -3,3 +3,12 @@ kind: Kustomization
 resources:
   - ../../base/media-manager
   - db-credentials.enc.yaml
+patches:
+  - target:
+      group: postgresql.cnpg.io
+      kind: Cluster
+      name: media-manager-db
+    patch: |-
+      - op: replace
+        path: /spec/storage/size
+        value: 17Gi
