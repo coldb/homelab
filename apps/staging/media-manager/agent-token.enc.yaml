@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Secret
+metadata:
+    name: media-manager-agent-token
+type: Opaque
+stringData:
+    token: ENC[AES256_GCM,data:2Z4hJrdckzCtEuf3/hgq8WCWkC8Z/6b5k7KPxLGpL3SiDZG+07snTnVgpBhx6TwZs++O,iv:XC+1ia7c8888vtTJ4PIoYqlLNp3+oZfKHmBWQgFw0Bo=,tag:EcYdHz2juV9+QcKyXe5W8A==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSB5SlJuM3hpWTVHeFlJQVVp
+            cnRsaTlOeENaYzdwb2ZSREExbmpHQkEvMFRvCmZ2SFNxYTR2eTJVbkhOV09CSFFS
+            UElxZzJ6VEMzYW1xREdNY3doKzhrNVUKLS0tIGJtOVh6OFJsKzVNU1prTyt4Zm9n
+            NWYrMFFjejFPckhIei9tTUdSYVR6em8KXFtE4c0q2AsmbSpjj1xCmAN99VO4zN/8
+            wZ5Tzap6/d5riOXYDSfDZIknutfVDcx8xS7bjK9sTox1ngYsgcaFAQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age1dsevcxza33vhmq3hn7693jcla2l2peur7shm40pk2dsfuvh2cvus3ut5k5
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-01T20:13:49Z"
+    mac: ENC[AES256_GCM,data:6ntuNQ1CCJeZNf6pXDCaPTS8vY0+zzPsvEHxrfXBXACX9ovqsiyTeQYM9F7sOSYVkSxY3to5/MqIgmSI+UFlFFTpW+Bzkf5+YYOZJOyN0pYuikBgPvgbm64PSAf/NicsBLJqrjDMGSAUAEUx1Eh1DqDf3ECzR0ZJvpbVpMd2dGE=,iv:WXaNzGa691nHgW2EoA2r4Pk9Gb9VGmQBPTfGpkv72zs=,tag:eXL22cRQ146tUx6J0+fahg==,type:str]
+    version: 3.13.3

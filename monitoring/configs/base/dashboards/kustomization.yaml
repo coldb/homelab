@@ -6,6 +6,7 @@ configMapGenerator:
     files:
       - extra-dashboards/cloudflared.json
       - extra-dashboards/edb-postgres.json
+      - extra-dashboards/media-manager-perf.json
       - extra-dashboards/mongodb-overview.json
       - extra-dashboards/rocketchat.json
       - extra-dashboards/testing-mongodb.json

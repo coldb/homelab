@@ -5,6 +5,10 @@ metadata:
   namespace: flux-system
 spec:
   suspend: false
+  decryption:
+    provider: sops
+    secretRef:
+      name: sops-age
   dependsOn:
     - name: config
     - name: databases

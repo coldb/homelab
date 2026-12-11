@@ -47,6 +47,19 @@ Both should return an HTTP response (e.g. `401 Unauthorized` for `/v2/`
 without auth) — never an `x509` error.
 
 
+## Prod4 K3s upgrade checklist
+
+- [ ] Confirm the target K3s release bundles the
+  [containerd AppArmor fix](https://github.com/containerd/containerd/pull/14590).
+  K3s tracks the runtime update in
+  [k3s-io/k3s#13625](https://github.com/k3s-io/k3s/issues/13625).
+- [ ] After installing that release on prod4, remove the temporary
+  `/etc/apparmor.d/cri-containerd.apparmor.d` override before rebooting the
+  node. At boot, containerd will load the corrected built-in profile.
+- [ ] After reboot, verify prod4 is Ready, its CloudNativePG instances accept
+  connections, and the kernel log shows no fresh AppArmor signal denials
+  for PostgreSQL.
+
 ## Bootstrap flux
 
 Setup the following ENV variables:
