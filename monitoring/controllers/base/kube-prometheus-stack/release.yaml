@@ -29,7 +29,7 @@ spec:
           kind: PrometheusRule
   values:
     alertmanager:
-      enabled: false
+      enabled: true
 
     prometheus:
       prometheusSpec:
@@ -39,6 +39,20 @@ spec:
         #     scrape_interval: 15s
         #     static_configs:
         #       - targets: ["192.168.88.227:3000"]
+
+        enableRemoteWriteReceiver: true
+        # Clear the chart's 10d time default so retention is bounded only by size.
+        retention: ""
+        retentionSize: "8GiB"
+        storageSpec:
+          volumeClaimTemplate:
+            spec:
+              storageClassName: "longhorn-retain"
+              accessModes:
+                - ReadWriteOnce
+              resources:
+                requests:
+                  storage: 10Gi
 
         podMonitorNamespaceSelector:
           matchLabels:
