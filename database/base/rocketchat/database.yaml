@@ -18,7 +18,7 @@ spec:
 
   backup:
     enabled: true
-    image: percona/percona-backup-mongodb:2.17.0
+    image: percona/percona-backup-mongodb:2.17.1
     pitr:
       enabled: false
       oplogSpanMin: 60
