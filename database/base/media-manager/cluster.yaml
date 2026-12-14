@@ -36,6 +36,10 @@ spec:
       max_slot_wal_keep_size: 2GB
       max_wal_size: 1GB
       archive_timeout: 1h
+      # Compress full-page images and lengthen checkpoints to cut WAL volume during hashing bursts.
+      wal_compression: zstd
+      checkpoint_timeout: 15min
+      wal_level: replica
     pg_hba:
       - hostnossl all all all reject
   backup:
