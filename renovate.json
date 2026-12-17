@@ -28,6 +28,14 @@
       "matchPackageNames": ["docker.n8n.io/n8nio/n8n"],
       "matchFileNames": ["apps/staging/n8n/kustomization.yaml"],
       "overridePackageName": "n8nio/n8n"
+    },
+    {
+      "description": "Update Media Manager through the release deployment workflow",
+      "matchPackageNames": [
+        "forgejo.colddev.net/coldb/media-manager",
+        "forgejo.colddev.net/coldb/media-manager-agent"
+      ],
+      "enabled": false
     }
   ],
   "branchConcurrentLimit": 15,

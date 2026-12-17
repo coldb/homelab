@@ -9,3 +9,22 @@ The init container creates three Input Base Paths with JPEGs and PNGs and two em
 | `/media/input/camera` | `/media/output/sorted` |
 | `/media/input/phone` | `/media/output/export` |
 | `/media/input/mixed` | |
+
+## Release deployment
+
+The Media Manager publishing job dispatches the [release workflow](../../../.github/workflows/media-manager-release.yml)
+after verifying both image digests. The workflow pins the Main App and Library
+Agent in one staging commit on `main`. Flux reconciles that commit. The same
+workflow opens or refreshes one PR with the staging Main App digest for
+production. Verify the staging rollout and exercise a Library Agent connection
+before merging the production PR.
+
+To enable the handoff, allow GitHub Actions to create pull requests in Homelab.
+Merge the Homelab workflow, close superseded Media Manager Renovate PRs, and
+configure the Forgejo `HOMELAB_DISPATCH_TOKEN` secret with a Homelab-scoped
+credential that has Actions write permission. Then merge the publishing
+workflow change in Media Manager.
+
+Rerun the Homelab workflow if the release pins land in staging but updating the
+production PR fails. A rerun reuses matching staging pins and skips versions
+older than the current staging pins.
