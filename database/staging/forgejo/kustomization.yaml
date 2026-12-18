@@ -22,9 +22,8 @@ patches:
       - op: replace
         path: /spec/storage/pvcTemplate/storageClassName
         value: longhorn-retain
-      - op: replace
-        path: /spec/backup/barmanObjectStore/destinationPath
-        value: s3://staging-backup-forgejo-db/v2
+      - op: remove
+        path: /spec/backup
       - op: replace
         path: /spec/externalClusters/0/barmanObjectStore/destinationPath
         value: s3://staging-backup-forgejo-db/v1
@@ -35,10 +34,10 @@ patches:
         path: /spec/postgresql/parameters/archive_timeout
         value: "12h"
 
-  - target:
+  - patch: |-
+      apiVersion: postgresql.cnpg.io/v1
       kind: ScheduledBackup
-      name: forgejo-db-backup
-    patch: |-
-      - op: replace
-        path: /spec/cluster/name
-        value: forgejo-db-staging-cluster-v1
+      metadata:
+        name: forgejo-db-backup
+        namespace: forgejo
+      $patch: delete

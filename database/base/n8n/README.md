@@ -9,7 +9,7 @@ Restore works by deleting the existing `Cluster` resource and letting CNPG recre
 ## Key facts
 
 - **Backups live in S3** at `s3://production-backup-n8n-db/<vN>/n8n-db-production-cluster-v1/`. The current version suffix is whatever `spec.backup.barmanObjectStore.destinationPath` in `database.yaml` points to.
-- **Scheduled backups** run daily at 02:00 UTC (`scheduled-backup.yaml`, 14-day retention).
+- **Scheduled backups** run daily at 02:00 UTC (`scheduled-backup.yaml`, 7-day recovery window).
 - **`backups` is an ambiguous CRD short name** on this cluster — Longhorn also registers `backups`. Always use the fully-qualified `backups.postgresql.cnpg.io`.
 - **CNPG `Backup` is not a `CronJob`**, so `kubectl create job --from=scheduledbackup/...` doesn't work. Trigger on-demand backups by applying a `Backup` resource (see Step 3).
 - **The new cluster's backup destination must be an empty S3 path.** If it already contains WALs for this server name, CNPG aborts with `Expected empty archive`. That's why every restore bumps `destinationPath` to `/vN+1` and points `externalClusters[0].destinationPath` at the previous `/vN` where the last backup lives.

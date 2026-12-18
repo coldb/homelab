@@ -26,24 +26,6 @@ spec:
           secretAccessKey:
             name: aws-backup-credentials
             key: AWS_SECRET_ACCESS_KEY
-  backup:
-    barmanObjectStore:
-      # Recovery requires a fresh archive for writes.
-      destinationPath: s3://staging-backup-n8n-db/v3
-      s3Credentials:
-        accessKeyId:
-          name: aws-backup-credentials
-          key: AWS_ACCESS_KEY_ID
-        secretAccessKey:
-          name: aws-backup-credentials
-          key: AWS_SECRET_ACCESS_KEY
-      data:
-        compression: gzip
-        encryption: AES256
-      wal:
-        compression: gzip
-        encryption: AES256
-    retentionPolicy: 14d
   postgresql:
     parameters:
       archive_timeout: "12h"

@@ -4,7 +4,6 @@ namespace: n8n
 resources:
   - ../../base/n8n/
   - recovery-cluster.yaml
-  - recovery-scheduled-backup.yaml
   - secret-app-user.enc.yaml
 
 patches:
@@ -21,9 +20,8 @@ patches:
       - op: replace
         path: /spec/storage/pvcTemplate/storageClassName
         value: longhorn-retain
-      - op: replace
-        path: /spec/backup/barmanObjectStore/destinationPath
-        value: s3://staging-backup-n8n-db/v2
+      - op: remove
+        path: /spec/backup
       - op: replace
         path: /spec/externalClusters/0/barmanObjectStore/destinationPath
         value: s3://staging-backup-n8n-db/v1
@@ -34,13 +32,10 @@ patches:
         path: /spec/postgresql/parameters/archive_timeout
         value: "12h"
 
-  - target:
+  - patch: |-
+      apiVersion: postgresql.cnpg.io/v1
       kind: ScheduledBackup
-      name: n8n-db-backup
-    patch: |-
-      - op: replace
-        path: /spec/cluster/name
-        value: n8n-db-staging-cluster-v1
-      - op: add
-        path: /spec/suspend
-        value: true
+      metadata:
+        name: n8n-db-backup
+        namespace: n8n
+      $patch: delete

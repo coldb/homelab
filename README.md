@@ -1,5 +1,18 @@
 # homelab
 
+## PostgreSQL backups
+
+Production keeps a seven-day recovery window with daily base backups and
+continuous WAL archiving. Let Barman expire obsolete files together.
+
+Staging writes no new PostgreSQL backups or WAL to S3. Existing archives
+remain available for migration tests. The last Forgejo archive is under
+`s3://staging-backup-forgejo-db/v2/` and n8n's is under
+`s3://staging-backup-n8n-db/v3/`. Keep the older n8n source used by
+[the recovery cluster](database/staging/n8n/recovery-cluster.yaml) as well.
+After archiving stops, later writes are absent from these archives.
+To resume protection, use a fresh destination and take a new base backup.
+
 ## Setting up server
 
 Each k3s node (server + every agent) must trust the colddev internal CA so
