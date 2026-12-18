@@ -1,0 +1,39 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: pgadmin
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: pgadmin-certificate
+  namespace: pgadmin
+spec:
+  secretName: pgadmin-ca-tls-secret
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  dnsNames:
+    - pgadmin-staging.colddev.net
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pgadmin
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: pgadmin-staging.colddev.net
+      http:
+        paths:
+          - backend:
+              service:
+                name: pgadmin-database
+                port:
+                  number: 8443
+            path: /
+            pathType: Prefix
+  tls:
+    - hosts:
+        - pgadmin-staging.colddev.net
+      secretName: pgadmin-ca-tls-secret
