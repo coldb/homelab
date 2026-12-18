@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: media-manager
 resources:
   - ../../base/media-manager
+  - ../../../infrastructure/controllers/base/database-ca/
   - agent-token.enc.yaml
   - agent.yaml
 components:
@@ -31,12 +32,28 @@ patches:
       spec:
         template:
           spec:
+            hostAliases:
+              - ip: 192.168.88.202
+                hostnames:
+                  - media-manager-rw.media-manager-staging.svc
+            volumes:
+              - name: database-ca
+                secret: null
+                configMap:
+                  name: database-server-ca
+            initContainers:
+              - name: migrate
+                env: &database-url
+                  - name: DATABASE_URL
+                    value: postgres://media-manager-rw.media-manager-staging.svc:5432/media_manager?sslmode=verify-full
             containers:
               - name: web
+                env: *database-url
                 envFrom:
                   - configMapRef:
                       name: media-manager-staging-preview
               - name: gateway
+                env: *database-url
                 envFrom:
                   - configMapRef:
                       name: media-manager-staging-preview
