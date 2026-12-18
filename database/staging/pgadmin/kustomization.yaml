@@ -2,25 +2,8 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: pgadmin
 resources:
-  - ../../base/pgadmin/
-  - secret-configmap.enc.yaml
-
-patches:
-  - target:
-      kind: Certificate
-      name: pgadmin-certificate
-    patch: |-
-      - op: replace
-        path: /spec/dnsNames/0
-        value: pgadmin-staging.colddev.net
-
-  - target:
-      kind: Ingress
-      name: pgadmin
-    patch: |-
-      - op: replace
-        path: /spec/rules/0/host
-        value: pgadmin-staging.colddev.net
-      - op: replace
-        path: /spec/tls/0/hosts/0
-        value: pgadmin-staging.colddev.net
+  - ../../../infrastructure/controllers/base/database-ca
+  - ingress.yaml
+  - backend.yaml
+configurations:
+  - references.yaml
