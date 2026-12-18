@@ -8,7 +8,45 @@ resources:
   - secrets-db.enc.yaml
   - secrets-runner.enc.yaml
 
+configMapGenerator:
+  - name: forgejo-db-ca
+    files:
+      - ca.crt=forgejo-staging-ca.crt
+
 patches:
+  - target:
+      kind: Deployment
+      name: forgejo
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: forgejo
+      spec:
+        template:
+          spec:
+            hostAliases:
+              - ip: 192.168.88.200
+                hostnames:
+                  - forgejo-rw.forgejo-staging.svc
+            containers:
+              - name: forgejo
+                env:
+                  - name: FORGEJO__database__HOST
+                    value: forgejo-rw.forgejo-staging.svc:5432
+                  - name: FORGEJO__database__SSL_MODE
+                    value: verify-full
+                  - name: PGSSLROOTCERT
+                    value: /etc/forgejo-db/ca.crt
+                volumeMounts:
+                  - name: forgejo-db-ca
+                    mountPath: /etc/forgejo-db
+                    readOnly: true
+            volumes:
+              - name: forgejo-db-ca
+                configMap:
+                  name: forgejo-db-ca
+
   - target:
       kind: Ingress
       name: forgejo
