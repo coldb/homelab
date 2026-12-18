@@ -3,12 +3,46 @@ kind: Kustomization
 namespace: forgejo
 resources:
   - ../../base/forgejo/
+  - ../../base/database-ca/
   - configmap.enc.yaml
   - secrets-admin-user.enc.yaml
   - secrets-db.enc.yaml
   - secrets-runner.enc.yaml
 
 patches:
+  - target:
+      kind: Deployment
+      name: forgejo
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: forgejo
+      spec:
+        template:
+          spec:
+            hostAliases:
+              - ip: 192.168.88.200
+                hostnames:
+                  - forgejo-rw.forgejo-staging.svc
+            containers:
+              - name: forgejo
+                env:
+                  - name: FORGEJO__database__HOST
+                    value: forgejo-rw.forgejo-staging.svc:5432
+                  - name: FORGEJO__database__SSL_MODE
+                    value: verify-full
+                  - name: PGSSLROOTCERT
+                    value: /etc/forgejo-db/ca.crt
+                volumeMounts:
+                  - name: database-server-ca
+                    mountPath: /etc/forgejo-db
+                    readOnly: true
+            volumes:
+              - name: database-server-ca
+                configMap:
+                  name: database-server-ca
+
   - target:
       kind: Ingress
       name: forgejo
