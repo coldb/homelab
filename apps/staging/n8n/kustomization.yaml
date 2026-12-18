@@ -3,6 +3,7 @@ kind: Kustomization
 namespace: n8n
 resources:
   - ../../base/n8n/
+  - ../../../infrastructure/controllers/base/database-ca/
   - secret-configmap.enc.yaml
   - cloudflare-secret.enc.yaml
   - ../../../shared/cloudflared/
@@ -19,13 +20,15 @@ patches:
       - op: replace
         path: /spec/resources/requests/storage
         value: 500Mi
-  - target:
+  - patch: |-
+      apiVersion: v1
       kind: ConfigMap
-      name: n8n-configmap
-    patch: |-
-      - op: replace
-        path: /data/DB_POSTGRESDB_HOST
-        value: n8n-db-staging-cluster-v2-rw.n8n.svc.cluster.local
+      metadata:
+        name: n8n-configmap
+      data:
+        DB_POSTGRESDB_HOST: n8n-rw.n8n-staging.svc
+        DB_POSTGRESDB_SSL_ENABLED: "true"
+        DB_POSTGRESDB_SSL_REJECT_UNAUTHORIZED: "true"
   - patch: |-
       apiVersion: apps/v1
       kind: Deployment
@@ -33,6 +36,20 @@ patches:
         name: n8n
       spec:
         template:
-          metadata:
-            annotations:
-              colddev.net/database-cluster: n8n-db-staging-cluster-v2
+          spec:
+            hostAliases:
+              - ip: 192.168.88.201
+                hostnames:
+                  - n8n-rw.n8n-staging.svc
+            containers:
+              - name: n8n
+                env:
+                  - name: DB_POSTGRESDB_SSL_CA
+                    valueFrom:
+                      configMapKeyRef:
+                        name: database-server-ca
+                        key: ca.crt
+                readinessProbe:
+                  httpGet:
+                    path: /healthz/readiness
+                    port: 3008
