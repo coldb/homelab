@@ -9,7 +9,23 @@ resources:
   - secrets-db.enc.yaml
   - secrets-runner.enc.yaml
 
+# Pause legacy staging while keeping the existing volumes.
+replicas:
+  - name: forgejo
+    count: 0
+  - name: forgejo-runner
+    count: 0
+
 patches:
+  # Release the K3s ServiceLB pod for SSH.
+  - target:
+      kind: Service
+      name: forgejo-ssh
+    patch: |-
+      - op: replace
+        path: /spec/type
+        value: ClusterIP
+
   - target:
       kind: Deployment
       name: forgejo

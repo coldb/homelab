@@ -6,3 +6,22 @@ resources:
   - minecraft-server
   - n8n
   - testing-public
+
+# Pause legacy staging without pruning application data or credentials.
+patches:
+  - target:
+      group: apps
+      kind: Deployment
+    patch: |-
+      - op: add
+        path: /spec/replicas
+        value: 0
+  # Release the two K3s ServiceLB pods and their host ports.
+  - target:
+      kind: Service
+      namespace: minecraft
+      name: minecraft(-creative)?-service
+    patch: |-
+      - op: replace
+        path: /spec/type
+        value: ClusterIP
