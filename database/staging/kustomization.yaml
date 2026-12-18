@@ -5,5 +5,4 @@ resources:
   - pgadmin
   # - linkding
   # - rocketchat
-  - forgejo
   - media-manager
