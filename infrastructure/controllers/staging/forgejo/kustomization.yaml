@@ -3,15 +3,11 @@ kind: Kustomization
 namespace: forgejo
 resources:
   - ../../base/forgejo/
+  - ../../base/database-ca/
   - configmap.enc.yaml
   - secrets-admin-user.enc.yaml
   - secrets-db.enc.yaml
   - secrets-runner.enc.yaml
-
-configMapGenerator:
-  - name: forgejo-db-ca
-    files:
-      - ca.crt=forgejo-staging-ca.crt
 
 patches:
   - target:
@@ -39,13 +35,13 @@ patches:
                   - name: PGSSLROOTCERT
                     value: /etc/forgejo-db/ca.crt
                 volumeMounts:
-                  - name: forgejo-db-ca
+                  - name: database-server-ca
                     mountPath: /etc/forgejo-db
                     readOnly: true
             volumes:
-              - name: forgejo-db-ca
+              - name: database-server-ca
                 configMap:
-                  name: forgejo-db-ca
+                  name: database-server-ca
 
   - target:
       kind: Ingress
