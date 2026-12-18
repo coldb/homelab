@@ -5,3 +5,14 @@ resources:
   - ../../base/renovate/
   - renovate-container-env.enc.yaml
   - renovate-host-rules.enc.yaml
+
+# Pause repository-wide update checks while the legacy staging node is idle.
+patches:
+  - target:
+      group: batch
+      kind: CronJob
+      name: renovate
+    patch: |-
+      - op: add
+        path: /spec/suspend
+        value: true
