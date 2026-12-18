@@ -11,7 +11,6 @@ spec:
       name: sops-age
   dependsOn:
     - name: config
-    - name: databases
     - name: infrastructure-controllers-cluster-issuer
   interval: 1m
   retryInterval: 1m
